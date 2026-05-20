@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<title>Terraza Latacunga · Menú Digital</title>
+<meta name="description" content="Resto · Bar · Karaoke. Alta gastronomía, cócteles y karaoke en Latacunga. Pide o reserva por WhatsApp." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://terrazalatacunga.com/wp-content/uploads/2024/01/cropped-NO-NAME-2-300x300.png">
+
+<style>
+:root {
+  /* Marca Terraza: negro profundo + verde lima (de su logo Andes IA + del estilo dark) -- pero respetando que ELLOS usan dorado/verde lima en algunas secciones */
+  --bg: #000;
+  --bg-1: #0a0a0a;
+  --bg-2: #131313;
+  --bg-3: #1c1c1c;
+  --line: #262626;
+  --line-soft: #1a1a1a;
+
+  --text: #f5f3ee;
+  --text-soft: #b8b3a8;
+  --text-mute: #6e6a60;
+
+  /* Acentos Terraza: dorado cálido (parrilla) + verde lima (refrescante) */
+  --gold: #d4a574;
+  --gold-deep: #b8895c;
+  --gold-glow: rgba(212, 165, 116, 0.18);
+
+  --ember: #e8632a;
+  --lime: #b4e85d;
+
+  --wa: #25D366;
+  --wa-deep: #128C7E;
+
+  --display: "Playfair Display", "Times New Roman", serif;
+  --body: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 110px;
+  min-height: 100vh;
+}
+
+/* Ambient gradients de fondo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(212, 165, 116, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(232, 99, 42, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Grain overlay sutil */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.8 0 0 0 0 0.7 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* === DEMO BADGE (discreto, esquina superior) === */
+.demo-badge {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  font-family: var(--body);
+}
+.demo-badge::before {
+  content: "●";
+  margin-right: 6px;
+  color: var(--lime);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === HERO HEADER === */
+.hero {
+  position: relative;
+  padding: 48px 20px 28px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center top, var(--gold-glow), transparent 65%);
+  pointer-events: none;
+}
+
+.hero-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.back-link {
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+.back-link:hover { color: var(--gold); }
+
+.hero-meta {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+  font-weight: 600;
+}
+
+.hero-logo {
+  position: relative;
+  z-index: 2;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 0 40px rgba(212, 165, 116, 0.25),
+    0 0 0 1px rgba(255,255,255,0.04) inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-eyebrow {
+  position: relative;
+  z-index: 2;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  display: block;
+  margin-top: 4px;
+}
+
+.hero-tagline {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+  font-style: italic;
+  font-family: var(--display);
+}
+
+.hero-status {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 6px 14px;
+  background: rgba(180, 232, 93, 0.08);
+  border: 1px solid rgba(180, 232, 93, 0.25);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--lime);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.hero-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--lime);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--lime);
+  animation: pulse 2s infinite;
+}
+
+/* === QUICK CTA BAR === */
+.quick-cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 16px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.quick-cta a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+  border: 1px solid var(--line);
+}
+.quick-cta .order {
+  background: linear-gradient(135deg, var(--wa) 0%, var(--wa-deep) 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.2);
+}
+.quick-cta .reserve {
+  background: var(--bg-2);
+  color: var(--text);
+}
+.quick-cta a:active { transform: scale(0.97); }
+
+/* === TABS === */
+.tabs-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 12px 0;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-family: var(--body);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.tab.active {
+  background: var(--gold);
+  color: #1a0f00;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+.tab:not(.active):hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* === SEARCH + FILTERS === */
+.toolbar {
+  padding: 18px 16px 8px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+.search-box::before {
+  content: "⌕";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-mute);
+  font-size: 16px;
+}
+.search {
+  width: 100%;
+  padding: 12px 14px 12px 38px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.search:focus { border-color: var(--gold); }
+.search::placeholder { color: var(--text-mute); font-style: italic; }
+
+.filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-mute);
+  font-family: var(--body);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+.chip:hover { color: var(--text-soft); }
+.chip.active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #1a2a05;
+}
+
+/* === SECTION === */
+.section {
+  display: none;
+  padding: 8px 16px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.section.active {
+  display: block;
+  animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === HERO PROMO === */
+.hero-promo {
+  margin: 14px 0 20px;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, rgba(232, 99, 42, 0.12) 0%, rgba(212, 165, 116, 0.06) 100%),
+    var(--bg-2);
+  border: 1px solid rgba(232, 99, 42, 0.25);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-promo::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(232, 99, 42, 0.3) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-promo-eyebrow {
+  position: relative;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ember);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.hero-promo-title {
+  position: relative;
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+  line-height: 1.1;
+}
+.hero-promo-title em {
+  font-style: italic;
+  color: var(--ember);
+  font-weight: 700;
+}
+.hero-promo-desc {
+  position: relative;
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+.hero-promo a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--ember);
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+
+
+/* === EDITORIAL SHOWCASE: imagen principal, menú limpio === */
+.menu-editorial {
+  margin: 10px 0 24px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 165, 116, 0.22);
+  background:
+    linear-gradient(145deg, rgba(212,165,116,.10), rgba(0,0,0,.12)),
+    var(--bg-2);
+  box-shadow: 0 24px 70px rgba(0,0,0,.42);
+}
+.editorial-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  min-height: 260px;
+}
+.editorial-main,
+.editorial-stack figure {
+  position: relative;
+  overflow: hidden;
+  background: #090909;
+}
+.editorial-main img,
+.editorial-stack img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.92) contrast(1.08);
+  transform: scale(1.01);
+}
+.editorial-main::after,
+.editorial-stack figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(0,0,0,.72));
+}
+.editorial-main { min-height: 260px; }
+.editorial-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.editorial-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 2;
+}
+.editorial-kicker {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(212,165,116,.35);
+  background: rgba(0,0,0,.45);
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.editorial-caption h3 {
+  font-family: var(--display);
+  font-size: clamp(26px, 8vw, 42px);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.03em;
+  max-width: 360px;
+}
+.editorial-caption h3 em { color: var(--gold); font-style: italic; }
+.editorial-small-label {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.editorial-copy {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.editorial-copy p {
+  color: var(--text-soft);
+  font-size: 13px;
+  max-width: 560px;
+}
+.editorial-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.editorial-pill {
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: rgba(255,255,255,.025);
+}
+.editorial-pill strong {
+  display: block;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.editorial-pill span {
+  color: var(--text-mute);
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* === CARDS SIN FOTO: lectura rápida y premium === */
+.card {
+  display: block;
+  padding: 16px 18px;
+  background:
+    linear-gradient(90deg, rgba(212,165,116,.055), transparent 38%),
+    var(--bg-2);
+  border-left: 2px solid rgba(212,165,116,.35);
+}
+.card-body { width: 100%; }
+.card-top { align-items: baseline; }
+.card-name { font-size: 18px; }
+.card-desc { -webkit-line-clamp: initial; margin-bottom: 12px; }
+.card-btn { background: transparent; border: 1px solid rgba(37,211,102,.35); color: var(--wa); box-shadow: none; }
+.quick-cta a, .sticky-cta a, .footer-btn { gap: 0; }
+
+@media (max-width: 560px) {
+  .editorial-visual { grid-template-columns: 1fr; }
+  .editorial-stack { grid-template-columns: 1fr 1fr; grid-template-rows: 130px; }
+  .editorial-main { min-height: 245px; }
+  .editorial-highlights { grid-template-columns: 1fr; }
+}
+
+
+
+/* === SECTION SHOWCASES: imágenes editoriales por categoría === */
+.section-showcase {
+  margin: 8px 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: 14px;
+}
+.showcase-main,
+.showcase-side figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #080808;
+  border: 1px solid rgba(212, 165, 116, 0.18);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  min-height: 240px;
+}
+.showcase-main {
+  min-height: 360px;
+}
+.showcase-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+.showcase-main img,
+.showcase-side img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.94) contrast(1.06);
+}
+.showcase-main::after,
+.showcase-side figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.00) 24%, rgba(0,0,0,0.78) 100%);
+}
+.showcase-copy,
+.showcase-mini {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 2;
+}
+.showcase-kicker,
+.showcase-mini-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.52);
+  border: 1px solid rgba(255,255,255,.12);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.showcase-copy h3 {
+  font-family: var(--display);
+  font-size: clamp(26px, 5vw, 42px);
+  line-height: .96;
+  letter-spacing: -.03em;
+  font-weight: 400;
+  max-width: 520px;
+}
+.showcase-copy h3 em { color: var(--gold); font-style: italic; }
+.showcase-copy p {
+  margin-top: 10px;
+  max-width: 460px;
+  color: rgba(245,243,238,.86);
+  font-size: 13px;
+}
+.showcase-mini-title {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+.showcase-mini-title em { color: var(--gold); font-style: italic; }
+.showcase-mini p {
+  margin-top: 7px;
+  color: rgba(245,243,238,.82);
+  font-size: 12px;
+}
+
+/* Mejor distribución en desktop */
+.category {
+  display: grid;
+  gap: 12px;
+}
+.category-header {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 860px) {
+  .section-showcase {
+    grid-template-columns: 1fr;
+  }
+  .showcase-side {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+  .showcase-main {
+    min-height: 280px;
+  }
+  .showcase-side figure {
+    min-height: 180px;
+  }
+}
+
+/* === CATEGORY HEADER === */
+.category { margin-top: 28px; }
+.category:first-child { margin-top: 12px; }
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+}
+.category-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.category-name {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.category-name em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.category-count {
+  font-size: 10px;
+  color: var(--text-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* === CARD === */
+.card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  margin-bottom: 10px;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card:hover {
+  border-color: var(--line);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.card-media {
+  flex-shrink: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2a2520 0%, #15110b 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  overflow: hidden;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 700;
+  text-align: center;
+}
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.01);
+  transition: transform .35s ease, filter .35s ease;
+}
+.card:hover .card-media img {
+  transform: scale(1.07);
+  filter: saturate(1.08) contrast(1.04);
+}
+.card-media.no-photo {
+  padding: 10px;
+  background:
+    linear-gradient(145deg, rgba(212,165,116,.12), rgba(255,255,255,.02)),
+    var(--bg-2);
+  border: 1px solid rgba(212,165,116,.18);
+}
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.48) 100%);
+  pointer-events: none;
+}
+.card-media .star-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #1a0f00;
+  font-weight: 900;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-name {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+
+.card-price {
+  flex-shrink: 0;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.card-desc {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.45;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-tags {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-family: var(--body);
+}
+.tag.favorite { background: rgba(212, 165, 116, 0.12); color: var(--gold); }
+.tag.hot { background: rgba(232, 99, 42, 0.15); color: var(--ember); }
+.tag.veggie { background: rgba(180, 232, 93, 0.12); color: var(--lime); }
+.tag.new { background: rgba(212, 165, 116, 0.18); color: var(--gold); }
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, var(--wa) 0%, var(--wa-deep) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease;
+  align-self: flex-start;
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.2);
+}
+.card-btn:active { transform: scale(0.95); }
+
+/* === SECTION TITLE === */
+.section-intro {
+  padding: 8px 4px 16px;
+  text-align: left;
+}
+.section-intro h2 {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.section-intro h2 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.section-intro p {
+  font-size: 13px;
+  color: var(--text-soft);
+  font-style: italic;
+  font-family: var(--display);
+}
+
+/* === FOOTER === */
+.footer {
+  padding: 48px 20px 28px;
+  text-align: center;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 40px;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-title {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+.footer-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.footer-desc {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-bottom: 22px;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--wa) 0%, var(--wa-deep) 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.25);
+}
+
+.footer-info {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  display: grid;
+  gap: 14px;
+  text-align: center;
+}
+.footer-info-block {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+.footer-info-block strong {
+  display: block;
+  color: var(--gold);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  color: var(--text-soft);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+.social a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* === STICKY CTA === */
+.sticky-cta {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  gap: 6px;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--line);
+  padding: 7px;
+  border-radius: 999px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+}
+.sticky-cta a {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.02em;
+}
+.sticky-cta .pri {
+  background: linear-gradient(135deg, var(--wa) 0%, var(--wa-deep) 100%);
+  color: white;
+}
+.sticky-cta .sec {
+  color: var(--text);
+}
+
+/* === ANDES SIGN === */
+.andes-sign {
+  padding: 16px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  letter-spacing: 0.05em;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.andes-sign a {
+  color: var(--lime);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* === EMPTY STATE === */
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-mute);
+  font-style: italic;
+  font-family: var(--display);
+  font-size: 14px;
+}
+
+/* === RESPONSIVE === */
+@media (min-width: 720px) {
+  .section { padding: 8px 0 24px; }
+  .card { padding: 16px; }
+  .card-media { width: 110px; height: 110px; }
+  .card-name { font-size: 18px; }
+  .card-desc { font-size: 13px; }
+  .hero { padding: 64px 20px 36px; }
+  .hero-title { font-size: 48px; }
+  .hero-logo { width: 130px; height: 130px; }
+}
+
+@media (min-width: 960px) {
+  body { font-size: 16px; }
+  .category {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .card { height: 100%; }
+  .hero-promo,
+  .menu-editorial,
+  .section-showcase { grid-column: 1 / -1; }
+}
+
+/* accessibility */
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+<!-- DEMO BADGE (sutil pero presente) -->
+<div class="demo-badge">DEMO · ANDES IA</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-nav">
+    <a href="https://terrazalatacunga.com" class="back-link">← TERRAZA</a>
+    <span class="hero-meta">RESTO · BAR · KARAOKE</span>
+  </div>
+
+  <div class="hero-logo">
+    <img src="https://terrazalatacunga.com/wp-content/uploads/2024/01/cropped-NO-NAME-2-300x300.png" alt="Terraza Latacunga" />
+  </div>
+
+  <div class="hero-eyebrow">Latacunga · Ecuador</div>
+  <h1 class="hero-title">Sabores de<em>Terraza</em></h1>
+  <p class="hero-tagline">El lugar que te mereces.</p>
+
+  <div class="hero-status">Abierto ahora · Delivery 30-45 min</div>
+</header>
+
+<!-- QUICK CTA -->
+<div class="quick-cta">
+  <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20hacer%20un%20pedido%20en%20Terraza%20" class="order">Pedir ahora</a>
+  <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20una%20mesa%20en%20Terraza%20" class="reserve">Reservar mesa</a>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="comida" onclick="showSection('comida')">Comida</button>
+    <button class="tab" data-tab="bebidas" onclick="showSection('bebidas')">Bebidas</button>
+    <button class="tab" data-tab="cocteles" onclick="showSection('cocteles')">Cócteles</button>
+    <button class="tab" data-tab="promos" onclick="showSection('promos')">Promos</button>
+    <button class="tab" data-tab="eventos" onclick="showSection('eventos')">Eventos</button>
+  </nav>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="search-box">
+    <input type="text" class="search" id="search" placeholder="Busca un plato, cóctel o promo…" oninput="searchFilter(this.value)">
+  </div>
+  <div class="filters">
+    <button class="chip active" data-filter="all" onclick="filterCards('all')">Todo</button>
+    <button class="chip" data-filter="favorite" onclick="filterCards('favorite')">Favoritos</button>
+    <button class="chip" data-filter="hot" onclick="filterCards('hot')">Más pedidos</button>
+    <button class="chip" data-filter="new" onclick="filterCards('new')">Nuevo</button>
+    <button class="chip" data-filter="veggie" onclick="filterCards('veggie')">Veggie</button>
+  </div>
+</div>
+
+<!-- ============ COMIDA ============ -->
+<section class="section active" id="section-comida">
+
+  <div class="section-intro">
+    <h2>Nuestra <em>cocina</em></h2>
+    <p>Cortes a la parrilla, recetas de autor y favoritos de la casa.</p>
+  </div>
+
+  <div class="menu-editorial" aria-label="Selección principal Terraza">
+    <div class="editorial-visual">
+      <figure class="editorial-main">
+        <img src="https://terrazalatacunga.com/wp-content/uploads/2025/11/DSC_2956-scaled.jpg" alt="Parrillada personal Terraza Latacunga" loading="eager">
+        <figcaption class="editorial-caption">
+          <span class="editorial-kicker">Selección de la casa</span>
+          <h3>Parrilla, fuego y <em>mesa compartida</em></h3>
+        </figcaption>
+      </figure>
+      <div class="editorial-stack">
+        <figure>
+          <img src="https://terrazalatacunga.com/wp-content/uploads/2024/05/VACCINE-BURGUER8.png" alt="Vaccine Burger Terraza Latacunga" loading="lazy">
+          <span class="editorial-small-label">Vaccine Burger</span>
+        </figure>
+        <figure>
+          <img src="https://terrazalatacunga.com/wp-content/uploads/2025/01/PICADA2.png" alt="Picada Terraza Latacunga" loading="lazy">
+          <span class="editorial-small-label">Picadas para compartir</span>
+        </figure>
+      </div>
+    </div>
+    <div class="editorial-copy">
+      <p>En lugar de repetir fotos en cada plato, esta propuesta usa una composición editorial: pocas imágenes grandes, bien elegidas, y una carta más limpia para leer rápido desde el celular.</p>
+      <div class="editorial-highlights">
+        <div class="editorial-pill"><strong>Parrilla</strong><span>Cortes y brasas</span></div>
+        <div class="editorial-pill"><strong>Burgers</strong><span>Favoritas de la casa</span></div>
+        <div class="editorial-pill"><strong>Picadas</strong><span>Para compartir</span></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- HERO PROMO -->
+  <div class="hero-promo">
+    <div class="hero-promo-eyebrow">★ Promo activa</div>
+    <h2 class="hero-promo-title">Cócteles a <em>$2.50</em></h2>
+    <p class="hero-promo-desc">Lunes y Jueves · Toda la barra · Solo en mesa</p>
+    <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20mesa%20para%20la%20promo%20de%20cócteles%20$2.50%20">Reservar mesa →</a>
+  </div>
+
+  <!-- A LA PARRILLA -->
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name">A la <em>Parrilla</em></h3>
+      <span class="category-count">5 platos</span>
+    </div>
+
+    <div class="card" data-tags="favorite hot" data-name="Parrillada Personal" data-desc="Chuleta pechuga embutido chorizo paisa camarones chinchulines papas ensalada">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Parrillada Personal</h4>
+          <span class="card-price">$12.50</span>
+        </div>
+        <p class="card-desc">Chuleta, pechuga, embutido, chorizo paisa, camarones, chinchulines, papas y ensalada.</p>
+        <div class="card-tags">
+          <span class="tag favorite">Favorito</span>
+          <span class="tag hot">Más pedido</span>
+        </div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Parrillada%20Personal%20$12.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="favorite" data-name="Cortes a la Parrilla" data-desc="cortes premium punto perfecto guarniciones">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Cortes a la Parrilla</h4>
+          <span class="card-price">Desde $14</span>
+        </div>
+        <p class="card-desc">Selección de cortes premium al punto perfecto, con guarniciones de la casa.</p>
+        <div class="card-tags"><span class="tag favorite">Favorito</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Corte%20a%20la%20Parrilla%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Parrillada Familiar" data-desc="3-4 personas carnes embutidos mariscos">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Parrillada Familiar</h4>
+          <span class="card-price">$32.00</span>
+        </div>
+        <p class="card-desc">Para 3-4 personas. Variedad de carnes, embutidos, mariscos y guarniciones generosas.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Parrillada%20Familiar%20$32%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Chuleta a la Parrilla" data-desc="chuleta ahumada papas horno ensalada">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Chuleta a la Parrilla</h4>
+          <span class="card-price">$9.50</span>
+        </div>
+        <p class="card-desc">Chuleta ahumada con papas al horno y ensalada fresca.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Chuleta%20a%20la%20Parrilla%20$9.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Pechuga al Grill" data-desc="pechuga marinada carbón papas ensalada">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Pechuga al Grill</h4>
+          <span class="card-price">$8.50</span>
+        </div>
+        <p class="card-desc">Pechuga marinada al carbón, con papas crocantes y ensalada de la casa.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Pechuga%20al%20Grill%20$8.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HAMBURGUESAS -->
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Hamburguesas</em></h3>
+      <span class="category-count">4 opciones</span>
+    </div>
+
+    <div class="card" data-tags="favorite hot" data-name="Vaccine Burger" data-desc="doble carne tocino jamón queso aros cebolla salsa jack daniels">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Vaccine Burger</h4>
+          <span class="card-price">$8.00</span>
+        </div>
+        <p class="card-desc">La más popular. Doble carne, tocino, jamón, doble queso, aros de cebolla y salsa Jack Daniel's.</p>
+        <div class="card-tags">
+          <span class="tag favorite">Favorito</span>
+          <span class="tag hot">Más pedido</span>
+        </div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Vaccine%20Burger%20$8.00%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Terraza Classic" data-desc="carne res queso cheddar lechuga tomate salsa">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Terraza Classic</h4>
+          <span class="card-price">$6.50</span>
+        </div>
+        <p class="card-desc">Carne 100% res, queso cheddar, lechuga, tomate y nuestra salsa especial.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Terraza%20Classic%20$6.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="new" data-name="BBQ Bacon Burger" data-desc="doble carne tocino cebolla caramelizada bbq">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">BBQ Bacon Burger</h4>
+          <span class="card-price">$7.50</span>
+        </div>
+        <p class="card-desc">Doble carne, doble tocino, cebolla caramelizada y salsa BBQ ahumada.</p>
+        <div class="card-tags"><span class="tag new">Nuevo</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20BBQ%20Bacon%20Burger%20$7.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="veggie" data-name="Veggie Burger" data-desc="quinua vegetales queso aguacate vegetariana">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Veggie Burger</h4>
+          <span class="card-price">$6.00</span>
+        </div>
+        <p class="card-desc">Hamburguesa vegetal de quinua y vegetales, queso, aguacate y salsa de la casa.</p>
+        <div class="card-tags"><span class="tag veggie">Veggie</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Veggie%20Burger%20$6.00%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALITAS Y PICADAS -->
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name">Alitas y <em>Picadas</em></h3>
+      <span class="category-count">4 platos</span>
+    </div>
+
+    <div class="card" data-tags="hot" data-name="Alitas BBQ" data-desc="alitas bbq casera papas queso azul">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Alitas BBQ (10u)</h4>
+          <span class="card-price">$9.00</span>
+        </div>
+        <p class="card-desc">10 alitas en salsa BBQ casera, con papas y dip de queso azul.</p>
+        <div class="card-tags"><span class="tag hot">Más pedido</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Alitas%20BBQ%20$9.00%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Alitas Búfalo" data-desc="picantes crocantes salsa búfalo apio ranch">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Alitas Búfalo (10u)</h4>
+          <span class="card-price">$9.00</span>
+        </div>
+        <p class="card-desc">Picantes, crocantes, en salsa búfalo. Con apio y ranch.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Alitas%20Búfalo%20$9.00%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Picada Terraza" data-desc="compartir alitas nachos papas chorizo queso dips">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Picada Terraza</h4>
+          <span class="card-price">$15.00</span>
+        </div>
+        <p class="card-desc">Para compartir 2-3. Alitas, nachos, papas, chorizo, queso y dips variados.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Picada%20Terraza%20$15%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Nachos Supreme" data-desc="nachos queso carne frijoles guacamole crema">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Nachos Supreme</h4>
+          <span class="card-price">$7.50</span>
+        </div>
+        <p class="card-desc">Nachos cubiertos de queso fundido, carne, frijoles, guacamole y crema agria.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Nachos%20Supreme%20$7.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEXICANA -->
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Mexicana</em></h3>
+      <span class="category-count">3 platos</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Quesadillas" data-desc="tortilla queso pollo carne guacamole pico gallo">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Quesadillas</h4>
+          <span class="card-price">$6.50</span>
+        </div>
+        <p class="card-desc">Tortilla rellena de queso fundido, pollo o carne, con guacamole y pico de gallo.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Quesadillas%20$6.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Burritos" data-desc="tortilla carne arroz frijoles queso salsa">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Burritos</h4>
+          <span class="card-price">$7.00</span>
+        </div>
+        <p class="card-desc">Tortilla grande rellena de carne, arroz, frijoles, queso y salsa.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Burrito%20$7%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Tacos al Pastor" data-desc="tacos pastor piña cebolla cilantro salsa verde">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Tacos al Pastor (3u)</h4>
+          <span class="card-price">$6.00</span>
+        </div>
+        <p class="card-desc">Tres tacos de pastor con piña, cebolla, cilantro y salsa verde.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Tacos%20al%20Pastor%20$6%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAR -->
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name">Del <em>Mar</em></h3>
+      <span class="category-count">3 platos</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Camarones al Ajillo" data-desc="camarones mantequilla ajo vino blanco arroz patacones">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Camarones al Ajillo</h4>
+          <span class="card-price">$11.00</span>
+        </div>
+        <p class="card-desc">Camarones salteados en mantequilla de ajo y vino blanco, con arroz y patacones.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Camarones%20al%20Ajillo%20$11%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Filete de Tilapia" data-desc="filete plancha limón hierbas puré vegetales">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Filete de Tilapia</h4>
+          <span class="card-price">$9.50</span>
+        </div>
+        <p class="card-desc">Filete a la plancha con limón, hierbas finas, puré y vegetales salteados.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Filete%20de%20Tilapia%20$9.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Ceviche de Camarón" data-desc="ceviche camarones frescos cebolla cilantro chifles">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Ceviche de Camarón</h4>
+          <span class="card-price">$10.00</span>
+        </div>
+        <p class="card-desc">Ceviche tradicional con camarones frescos, cebolla, cilantro y chifles.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Ceviche%20$10%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRADAS -->
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Entradas</em></h3>
+      <span class="category-count">3 opciones</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Papas Terraza" data-desc="papas fritas queso tocino cebollín">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Papas Terraza</h4>
+          <span class="card-price">$5.50</span>
+        </div>
+        <p class="card-desc">Papas fritas crocantes con queso fundido, tocino y cebollín.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Papas%20Terraza%20$5.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="veggie" data-name="Tabla de Quesos" data-desc="quesos artesanales frutos secos miel crocantes">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Tabla de Quesos</h4>
+          <span class="card-price">$8.50</span>
+        </div>
+        <p class="card-desc">Selección de quesos artesanales, frutos secos, miel y crocantes.</p>
+        <div class="card-tags"><span class="tag veggie">Veggie</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Tabla%20de%20Quesos%20$8.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Aros de Cebolla" data-desc="aros cebolla apanados crocantes ranch">
+      <div class="card-body">
+        <div class="card-top">
+          <h4 class="card-name">Aros de Cebolla</h4>
+          <span class="card-price">$4.50</span>
+        </div>
+        <p class="card-desc">Aros de cebolla apanados, crocantes por fuera, suaves por dentro. Con dip ranch.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Aros%20de%20Cebolla%20$4.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEBIDAS ============ -->
+<section class="section" id="section-bebidas">
+  <div class="section-intro">
+    <h2>Bebidas <em>frías y calientes</em></h2>
+    <p>Cafés andinos, jugos naturales y cervezas heladas.</p>
+  </div>
+
+  <div class="section-showcase" aria-label="Selección visual de bebidas">
+    <figure class="showcase-main">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1400&q=80" alt="Bebidas servidas en barra para la sección de bebidas" loading="lazy">
+      <figcaption class="showcase-copy">
+        <span class="showcase-kicker">Bebidas</span>
+        <h3>Una barra que acompaña <em>cada momento</em></h3>
+        <p>Para la demo, esta sección usa una selección visual editorial: una imagen protagonista y apoyos secundarios, sin saturar cada producto con foto.</p>
+      </figcaption>
+    </figure>
+    <div class="showcase-side">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80" alt="Selección de bebidas y cócteles para la demo" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Frías</span>
+          <h4 class="showcase-mini-title">Jarras, limonadas <em>y más</em></h4>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80" alt="Barra con bebidas para la demo del menú" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Bar</span>
+          <h4 class="showcase-mini-title">Ambiente de <em>resto bar</em></h4>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Calientes</em></h3>
+      <span class="category-count">4 opciones</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Café Americano" data-desc="café altura ecuatoriano">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Café Americano</h4><span class="card-price">$2.00</span></div>
+        <p class="card-desc">Café de altura ecuatoriano, recién preparado.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Café%20Americano%20$2%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Cappuccino" data-desc="espresso leche cremosa espuma">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Cappuccino</h4><span class="card-price">$2.50</span></div>
+        <p class="card-desc">Espresso, leche cremosa y espuma de la casa.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Cappuccino%20$2.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Chocolate Caliente" data-desc="chocolate cremoso malvaviscos chantilly">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Chocolate Caliente</h4><span class="card-price">$2.75</span></div>
+        <p class="card-desc">Chocolate cremoso con malvaviscos y crema chantilly.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Chocolate%20Caliente%20$2.75%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="veggie" data-name="Té Aromático" data-desc="cedrón menta manzanilla andino">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Té Aromático</h4><span class="card-price">$1.75</span></div>
+        <p class="card-desc">Variedad de tés andinos: cedrón, menta, manzanilla.</p>
+        <div class="card-tags"><span class="tag veggie">Veggie</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Té%20Aromático%20$1.75%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Frías</em></h3>
+      <span class="category-count">5 opciones</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Limonada Frozen" data-desc="limonada congelada hierbabuena">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Limonada Frozen</h4><span class="card-price">$3.00</span></div>
+        <p class="card-desc">Limonada congelada con hierbabuena, perfecta para el calor.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Limonada%20Frozen%20$3%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Jugos Naturales" data-desc="mora naranjilla maracuyá frutilla tomate árbol">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Jugos Naturales</h4><span class="card-price">$2.50</span></div>
+        <p class="card-desc">Mora, naranjilla, maracuyá, frutilla, tomate de árbol.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Jugo%20Natural%20$2.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Gaseosa Personal" data-desc="coca cola sprite fanta manzana">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Gaseosa Personal</h4><span class="card-price">$1.50</span></div>
+        <p class="card-desc">Coca-Cola, Sprite, Fanta, Manzana.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Gaseosa%20$1.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Agua sin gas con gas" data-desc="agua natural fría">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Agua sin / con gas</h4><span class="card-price">$1.00</span></div>
+        <p class="card-desc">Agua natural fría, con o sin gas.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Agua%20$1%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Té Helado Maracuyá" data-desc="té frío maracuyá fresca">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Té Helado Maracuyá</h4><span class="card-price">$2.75</span></div>
+        <p class="card-desc">Té frío con maracuyá fresca, especialidad de la casa.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20Té%20Helado%20Maracuyá%20$2.75%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Cervezas</em></h3>
+      <span class="category-count">4 marcas</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Pilsener Club" data-desc="cerveza ecuatoriana fría">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Pilsener · Club Verde</h4><span class="card-price">$2.50</span></div>
+        <p class="card-desc">Cervezas ecuatorianas, bien frías.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Pilsener%20o%20Club%20$2.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Corona Heineken" data-desc="cerveza premium importada">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Corona · Heineken</h4><span class="card-price">$3.50</span></div>
+        <p class="card-desc">Cervezas premium importadas.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Corona%20o%20Heineken%20$3.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Jarra Cerveza" data-desc="jarra fría compartir">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Jarra de Cerveza (1L)</h4><span class="card-price">$7.00</span></div>
+        <p class="card-desc">Jarra fría para compartir entre 2-3 personas.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Jarra%20de%20Cerveza%20$7%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="hot" data-name="Cubeta x6 Cervezas" data-desc="6 cervezas heladas grupo hielo">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Cubeta x6 Cervezas</h4><span class="card-price">$13.00</span></div>
+        <p class="card-desc">6 cervezas heladas para grupo, hielo incluido.</p>
+        <div class="card-tags"><span class="tag hot">Más pedido</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Cubeta%20de%206%20Cervezas%20$13%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COCTELES ============ -->
+<section class="section" id="section-cocteles">
+  <div class="section-intro">
+    <h2>Carta de <em>cócteles</em></h2>
+    <p>Clásicos, creaciones de autor y shots para la mesa.</p>
+  </div>
+
+  <div class="section-showcase" aria-label="Selección visual de cocteles">
+    <figure class="showcase-main">
+      <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1400&q=80" alt="Cócteles servidos para la sección de cocteles" loading="lazy">
+      <figcaption class="showcase-copy">
+        <span class="showcase-kicker">Coctelería</span>
+        <h3>Clásicos, color y <em>firma de la casa</em></h3>
+        <p>La carta de cócteles se siente más premium con una composición visual grande, apoyando la promo sin convertir cada ítem en una mini galería.</p>
+      </figcaption>
+    </figure>
+    <div class="showcase-side">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=1200&q=80" alt="Promo visual de sangrías para la demo" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Promo</span>
+          <h4 class="showcase-mini-title">Sangrías de <em>viernes</em></h4>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80" alt="Cocteles en ambiente de bar para la demo" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Favoritos</span>
+          <h4 class="showcase-mini-title">Color, textura y <em>presentación</em></h4>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="hero-promo">
+    <div class="hero-promo-eyebrow">★ Lunes y Jueves</div>
+    <h2 class="hero-promo-title">Cócteles a <em>$2.50</em></h2>
+    <p class="hero-promo-desc">Toda la carta clásica · Desde las 16:00 · Solo en mesa</p>
+    <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20mesa%20para%20la%20promo%20de%20cócteles%20$2.50%20">Reservar mesa →</a>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Clásicos</em></h3>
+      <span class="category-count">6 cócteles</span>
+    </div>
+
+    <div class="card" data-tags="favorite" data-name="Mojito" data-desc="ron hierbabuena limón azúcar soda">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Mojito Clásico</h4><span class="card-price">$5.50</span></div>
+        <p class="card-desc">Ron, hierbabuena fresca, limón, azúcar y soda. El más pedido.</p>
+        <div class="card-tags"><span class="tag favorite">Favorito</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Mojito%20$5.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Caipirinha" data-desc="cachaza lima azúcar brasilero">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Caipirinha</h4><span class="card-price">$5.50</span></div>
+        <p class="card-desc">Cachaza, lima, azúcar y hielo. Sabor brasilero.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Caipirinha%20$5.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Margarita" data-desc="tequila triple sec limón sal">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Margarita</h4><span class="card-price">$5.50</span></div>
+        <p class="card-desc">Tequila, triple sec, limón fresco y borde de sal.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Margarita%20$5.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Piña Colada" data-desc="ron crema coco piña">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Piña Colada</h4><span class="card-price">$5.50</span></div>
+        <p class="card-desc">Ron, crema de coco y piña fresca licuada.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20una%20Piña%20Colada%20$5.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Cuba Libre" data-desc="ron coca cola limón hielo">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Cuba Libre</h4><span class="card-price">$4.50</span></div>
+        <p class="card-desc">Ron, Coca-Cola, limón y mucho hielo.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Cuba%20Libre%20$4.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Tequila Sunrise" data-desc="tequila naranja granadina">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Tequila Sunrise</h4><span class="card-price">$5.50</span></div>
+        <p class="card-desc">Tequila, jugo de naranja y granadina. Hermoso degradado.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Tequila%20Sunrise%20$5.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Autor</em> · Casa</h3>
+      <span class="category-count">3 firmas</span>
+    </div>
+
+    <div class="card" data-tags="new favorite" data-name="Terraza Sour" data-desc="whisky limón miel andina espuma huevo bitters">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Terraza Sour</h4><span class="card-price">$6.50</span></div>
+        <p class="card-desc">Whisky, limón, miel andina, espuma de huevo y bitters.</p>
+        <div class="card-tags">
+          <span class="tag new">Nuevo</span>
+          <span class="tag favorite">Firma de la casa</span>
+        </div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Terraza%20Sour%20$6.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Andino Mule" data-desc="vodka jengibre lima ginger beer">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Andino Mule</h4><span class="card-price">$6.00</span></div>
+        <p class="card-desc">Vodka, jengibre, lima y ginger beer. Refrescante.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Andino%20Mule%20$6%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="hot" data-name="Maracuyá Passion" data-desc="vodka maracuyá syrup hierbabuena">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Maracuyá Passion</h4><span class="card-price">$6.00</span></div>
+        <p class="card-desc">Vodka, maracuyá fresca, syrup de la casa y hierbabuena.</p>
+        <div class="card-tags"><span class="tag hot">Más pedido</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Maracuyá%20Passion%20$6%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name"><em>Shots</em></h3>
+      <span class="category-count">3 opciones</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Tequila Shot" data-desc="sal limón">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Tequila Shot</h4><span class="card-price">$2.00</span></div>
+        <p class="card-desc">Con sal y limón. Como debe ser.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Tequila%20Shot%20$2%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Jägerbomb" data-desc="jäger bebida energética">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Jägerbomb</h4><span class="card-price">$4.50</span></div>
+        <p class="card-desc">Jäger sumergido en bebida energética.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Jägerbomb%20$4.50%20">Pedir por WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Shot Flameado" data-desc="show mesa">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Shot Flameado</h4><span class="card-price">$3.50</span></div>
+        <p class="card-desc">El show de la mesa. Pregunta a tu mesero.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20pedir%20un%20Shot%20Flameado%20$3.50%20🔥">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOS ============ -->
+<section class="section" id="section-promos">
+  <div class="section-intro">
+    <h2>Promos <em>de la semana</em></h2>
+    <p>Lo que no debes perderte en Terraza.</p>
+  </div>
+
+  <div class="section-showcase" aria-label="Selección visual de promociones">
+    <figure class="showcase-main">
+      <img src="https://terrazalatacunga.com/wp-content/uploads/2025/11/DSC_2956-scaled.jpg" alt="Promoción de cerveza gratis con parrilladas" loading="lazy">
+      <figcaption class="showcase-copy">
+        <span class="showcase-kicker">Promos</span>
+        <h3>Ofertas que llaman la atención <em>sin verse improvisadas</em></h3>
+        <p>Aquí sí conviene usar piezas visuales más directas: ayudan a vender la promo del día y hacen que la página se sienta más dinámica.</p>
+      </figcaption>
+    </figure>
+    <div class="showcase-side">
+      <figure>
+        <img src="https://terrazalatacunga.com/wp-content/uploads/2025/01/PICADA2.png" alt="Promo de sangrías del viernes" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Viernes</span>
+          <h4 class="showcase-mini-title">Sangrías a <em>$12</em></h4>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="https://terrazalatacunga.com/wp-content/uploads/2024/05/VACCINE-BURGUER8.png" alt="Promo de nachos con micheladas" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Combo</span>
+          <h4 class="showcase-mini-title">Nachos + <em>micheladas</em></h4>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="hero-promo">
+    <div class="hero-promo-eyebrow">★ Promo estrella</div>
+    <h2 class="hero-promo-title">Cócteles a <em>$2.50</em></h2>
+    <p class="hero-promo-desc">Lunes y Jueves · Toda la barra · Desde 16:00</p>
+    <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20mesa%20para%20la%20promo%20de%20cócteles%20$2.50%20">Reservar →</a>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name">Activas <em>ahora</em></h3>
+      <span class="category-count">4 promos</span>
+    </div>
+
+    <div class="card" data-tags="hot" data-name="2x1 Picadas Viernes" data-desc="viernes segunda picada gratis">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">2x1 en Picadas</h4><span class="card-price">Viernes</span></div>
+        <p class="card-desc">Toda la noche de viernes, segunda picada gratis.</p>
+        <div class="card-tags"><span class="tag hot">Más pedido</span></div>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20mesa%20para%20la%20promo%20de%202x1%20en%20Picadas%20del%20viernes%20">Reservar mesa</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Sábado Karaoke Cubeta" data-desc="cubeta cervezas karaoke reserva 4 personas">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Sábado Karaoke + Cubeta</h4><span class="card-price">$15.00</span></div>
+        <p class="card-desc">Cubeta x6 cervezas + reserva de karaoke 2h. Para grupo de 4.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20Sábado%20Karaoke%20+%20Cubeta%20$15%20">Reservar mesa</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Combo Pareja Romántica" data-desc="entrada platos postre cócteles decoración">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Combo Pareja Romántica</h4><span class="card-price">$28.00</span></div>
+        <p class="card-desc">Entrada + 2 platos fuertes + postre + 2 cócteles. Decoración incluida.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20el%20Combo%20Pareja%20Romántica%20$28%20">Reservar mesa</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Cumpleaños" data-desc="paquetes básico especial premium terraza party">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Cumpleaños desde</h4><span class="card-price">$7.00</span></div>
+        <p class="card-desc">Paquetes Básico, Especial, Premium y Terraza Party. Decoración + atención especial.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20info%20sobre%20paquetes%20de%20cumpleaños%20">Pedir info</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENTOS ============ -->
+<section class="section" id="section-eventos">
+  <div class="section-intro">
+    <h2>Tu celebración, <em>perfecta</em></h2>
+    <p>Cumpleaños, parejas, recepciones y noches de karaoke.</p>
+  </div>
+
+  <div class="section-showcase" aria-label="Selección visual de eventos">
+    <figure class="showcase-main">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80" alt="Recepción y brindis en Terraza" loading="lazy">
+      <figcaption class="showcase-copy">
+        <span class="showcase-kicker">Eventos</span>
+        <h3>Espacios para celebrar <em>con estilo</em></h3>
+        <p>La sección de eventos gana mucho más valor cuando muestra experiencias reales: cumpleaños, recepciones y celebraciones privadas.</p>
+      </figcaption>
+    </figure>
+    <div class="showcase-side">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80" alt="Evento social en Terraza" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Privados</span>
+          <h4 class="showcase-mini-title">Ambiente para <em>grupos</em></h4>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80" alt="Cumpleaños celebrado en Terraza" loading="lazy">
+        <figcaption class="showcase-mini">
+          <span class="showcase-mini-label">Cumpleaños</span>
+          <h4 class="showcase-mini-title">Detalles que se <em>recuerdan</em></h4>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <h3 class="category-name">Para cada <em>ocasión</em></h3>
+      <span class="category-count">5 experiencias</span>
+    </div>
+
+    <div class="card" data-tags="" data-name="Cumpleaños" data-desc="paquetes globos decoración postre">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Cumpleaños</h4><span class="card-price">Desde $7</span></div>
+        <p class="card-desc">4 paquetes: Básico ($7), Especial ($12), Premium ($16), Terraza Party ($20).</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20un%20cumpleaños%20en%20Terraza%20">Reservar</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Noches de Pareja" data-desc="mesa decorada cena romántica aniversario">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Noches de Pareja</h4><span class="card-price">Consultar</span></div>
+        <p class="card-desc">Mesa decorada, cena romántica, ambiente íntimo. Ideal para aniversarios.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20info%20sobre%20noche%20de%20parejas%20">Reservar</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Recepciones" data-desc="grados bautizos primeras comuniones familiares">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Recepciones</h4><span class="card-price">Consultar</span></div>
+        <p class="card-desc">Grados, bautizos, primeras comuniones y eventos familiares.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20info%20sobre%20recepciones%20">Reservar</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Eventos Privados" data-desc="renta local fiestas despedidas lanzamientos">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Eventos Privados</h4><span class="card-price">Consultar</span></div>
+        <p class="card-desc">Renta del local para fiestas, despedidas, lanzamientos. Karaoke disponible.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20cotizar%20un%20evento%20privado%20">Cotizar</a>
+      </div>
+    </div>
+
+    <div class="card" data-tags="" data-name="Karaoke" data-desc="cabinas privadas catálogo grupos">
+      <div class="card-body">
+        <div class="card-top"><h4 class="card-name">Karaoke</h4><span class="card-price">Reservar</span></div>
+        <p class="card-desc">Cabinas privadas con catálogo amplio. Ideal para grupos.</p>
+        <a class="card-btn" href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20karaoke%20">Reservar cabina</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <h2 class="footer-title">¿Listo para <em>pedir?</em></h2>
+  <p class="footer-desc">Reserva tu mesa o pide a domicilio. Respuesta en minutos por WhatsApp.</p>
+  <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20hacer%20un%20pedido%20o%20reservar%20una%20mesa%20" class="footer-btn">
+    Escribir por WhatsApp
+  </a>
+
+  <div class="footer-info">
+    <div class="footer-info-block">
+      <strong>MAP Visítanos</strong>
+      Calle San Isidro Labrador<br>
+      atrás del Coliseo Mayor · Latacunga
+    </div>
+    <div class="footer-info-block">
+      <strong> Horarios</strong>
+      Lunes a Miércoles · 16:00 – 22:30<br>
+      Jueves · 16:00 – 23:30<br>
+      Viernes y Sábado · 13:00 – 23:30<br>
+      Domingos · Solo con reserva previa
+    </div>
+    <div class="social">
+      <a href="https://www.facebook.com/TerrazaRestoBarLatacunga" aria-label="Facebook">f</a>
+      <a href="https://www.instagram.com/terrazarestobarec/" aria-label="Instagram">IG</a>
+      <a href="https://wa.me/593961619880" aria-label="WhatsApp">WA</a>
+      <a href="https://maps.app.goo.gl/yGi4d2QohbYWb64B6" aria-label="Maps">MAP</a>
+    </div>
+  </div>
+</div>
+
+<!-- ANDES SIGN -->
+<div class="andes-sign">
+  Demo construido por <a href="https://andesia.ec" target="_blank">Andes IA</a> · Automatiza · Optimiza · Crece
+</div>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta">
+  <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20hacer%20un%20pedido%20" class="pri">Pedir</a>
+  <a href="https://wa.me/593961619880?text=Hola!%20Quiero%20reservar%20una%20mesa%20" class="sec">Reservar</a>
+</div>
+
+<script>
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  document.querySelector('[data-tab="' + name + '"]').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('[data-filter="all"]').classList.add('active');
+  document.querySelectorAll('.card').forEach(c => c.style.display = '');
+  const search = document.getElementById('search');
+  if (search) search.value = '';
+}
+
+function filterCards(filter) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('[data-filter="' + filter + '"]').classList.add('active');
+  let visible = 0;
+  document.querySelectorAll('.section.active .card').forEach(card => {
+    if (filter === 'all') {
+      card.style.display = '';
+      visible++;
+    } else {
+      const tags = card.getAttribute('data-tags') || '';
+      const show = tags.split(' ').includes(filter);
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+  });
+}
+
+function searchFilter(value) {
+  const q = value.toLowerCase().trim();
+  document.querySelectorAll('.section.active .card').forEach(card => {
+    const name = (card.getAttribute('data-name') || '').toLowerCase();
+    const desc = (card.getAttribute('data-desc') || '').toLowerCase();
+    card.style.display = (name.includes(q) || desc.includes(q)) ? '' : 'none';
+  });
+}
+
+console.log('%c🚀 Demo Terraza Latacunga · Andes IA', 'color:#d4a574;font-size:14px;font-weight:bold');
+console.log('Carga instantánea · Mobile-first · WhatsApp-optimized · 100% estático');
+</script>
+
+</body>
+</html>
